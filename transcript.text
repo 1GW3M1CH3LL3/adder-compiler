@@ -1,0 +1,83 @@
+adaora@MICHELLE:~/adder$ make test/add-sub.run
+make: 'test/add-sub.run' is up to date.
+adaora@MICHELLE:~/adder$ ./test/add-sub.run
+6
+adaora@MICHELLE:~/adder$ cat test/add-sub.s
+
+section .text
+global our_code_starts_here
+our_code_starts_here:
+  mov rax, 5
+add rax, 1
+sub rax, 1
+add rax, 1
+  ret
+adaora@MICHELLE:~/adder$ make test/nested-sub.run
+nasm -f elf64 test/nested-sub.s -o runtime/our_code.o
+ar rcs runtime/libour_code.a runtime/our_code.o
+rustc -L runtime/ runtime/start.rs -o test/nested-sub.run
+adaora@MICHELLE:~/adder$ ./test/nested-sub.run
+6
+adaora@MICHELLE:~/adder$ cat test/nested-sub.s
+
+section .text
+global our_code_starts_here
+our_code_starts_here:
+  mov rax, 10
+sub rax, 1
+sub rax, 1
+sub rax, 1
+sub rax, 1
+  ret
+adaora@MICHELLE:~/adder$ make test/sub.run
+cargo run -- test/sub.snek test/sub.s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running `target/debug/adder test/sub.snek test/sub.s`
+nasm -f elf64 test/sub.s -o runtime/our_code.o
+ar rcs runtime/libour_code.a runtime/our_code.o
+rustc -L runtime/ runtime/start.rs -o test/sub.run
+adaora@MICHELLE:~/adder$ ./test/sub.run
+8
+adaora@MICHELLE:~/adder$ cat test/sub.s
+
+section .text
+global our_code_starts_here
+our_code_starts_here:
+  mov rax, 10
+sub rax, 1
+sub rax, 1
+  ret
+adaora@MICHELLE:~/adder$ make test/sub1.run
+cargo run -- test/sub1.snek test/sub1.s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running `target/debug/adder test/sub1.snek test/sub1.s`
+nasm -f elf64 test/sub1.s -o runtime/our_code.o
+ar rcs runtime/libour_code.a runtime/our_code.o
+rustc -L runtime/ runtime/start.rs -o test/sub1.run
+adaora@MICHELLE:~/adder$ ./test/sub1.run
+99
+adaora@MICHELLE:~/adder$ cat test/sub1.s
+
+section .text
+global our_code_starts_here
+our_code_starts_here:
+  mov rax, 100
+sub rax, 1
+  ret
+adaora@MICHELLE:~/adder$ make test/complex-negate.run
+nasm -f elf64 test/complex-negate.s -o runtime/our_code.o
+ar rcs runtime/libour_code.a runtime/our_code.o
+rustc -L runtime/ runtime/start.rs -o test/complex-negate.run
+adaora@MICHELLE:~/adder$ ./test/complex-negate.run
+3
+adaora@MICHELLE:~/adder$ cat test/complex-negate.s
+
+section .text
+global our_code_starts_here
+our_code_starts_here:
+  mov rax, 3
+neg rax
+add rax, 1
+sub rax, 1
+neg rax
+  ret
